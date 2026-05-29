@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Order {
+  id                    String    @id @default(cuid())
+  invoiceNo             String    @unique
+  productName           String
+  totalAmount           Int
+  currency              String    @default("MMK")
+  status                String    @default("PENDING") // PENDING, PAID, FAILED, CANCELLED
+  paymentProvider       String    @default("2C2P_KBZPAY")
+  paymentToken          String?
+  paymentTransactionId  String?
+  paymentReference      String?
+  providerResponseCode  String?
+  providerResponseDesc  String?
+  rawProviderResponse   Json?
+  paidAt                DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
